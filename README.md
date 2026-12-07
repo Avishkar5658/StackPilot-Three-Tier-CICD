@@ -19,7 +19,7 @@
 
 <br>
 
-<img src="docs/images/13-website-home.gif" alt="ExploreWithUs website demo" width="85%">
+<img src="screenshots/13-website-home.gif" alt="ExploreWithUs website demo" width="85%">
 
 </div>
 
@@ -146,7 +146,7 @@ StackPilot-Three-Tier-CICD/
 ├── .env.example          # Template for your private settings
 ├── .dockerignore
 ├── .gitignore
-└── docs/images/          # Screenshots used in this README
+└── screenshots/          # Screenshots used in this README
 ```
 
 ---
@@ -212,7 +212,7 @@ docker compose down         # stop everything
 The screenshots below were taken through the **load balancer's web address**.
 
 <div align="center">
-<img src="docs/images/14-website-treks.png" alt="Treks served through the load balancer" width="85%">
+<img src="screenshots/14-website-treks.png" alt="Treks served through the load balancer" width="85%">
 <br><b>Treks page served through the load balancer</b>
 </div>
 
@@ -220,8 +220,8 @@ The screenshots below were taken through the **load balancer's web address**.
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/images/15-booking-form.png" alt="Booking form"><br><b>Fill in the booking form</b></td>
-<td align="center" width="50%"><img src="docs/images/16-booking-confirmed.png" alt="Booking confirmed"><br><b>Booking confirmed instantly</b></td>
+<td align="center" width="50%"><img src="screenshots/15-booking-form.png" alt="Booking form"><br><b>Fill in the booking form</b></td>
+<td align="center" width="50%"><img src="screenshots/16-booking-confirmed.png" alt="Booking confirmed"><br><b>Booking confirmed instantly</b></td>
 </tr>
 </table>
 
@@ -246,7 +246,7 @@ Follow the phases in order. You can reuse this repository's `Dockerfile`, `docke
 
 A **VPC** is your own fenced plot of land inside AWS. In the AWS console, open **VPC → Create VPC** and create one with **two subnets in two different Availability Zones** (this project used `ap-south-1a` and `ap-south-1b`). Ours is named `StackPilot-VPC-vpc`.
 
-<div align="center"><img src="docs/images/01-vpc.png" alt="StackPilot VPC" width="85%"></div>
+<div align="center"><img src="screenshots/01-vpc.png" alt="StackPilot VPC" width="85%"></div>
 
 #### Step 2: Add a load balancer (the one front door)
 
@@ -263,7 +263,7 @@ Create an **Application Load Balancer**: **EC2 → Load Balancers → Create loa
 
 When it is **Active**, copy its **DNS name**. That is your website's address.
 
-<div align="center"><img src="docs/images/02-load-balancer.png" alt="StackPilot-ALB load balancer" width="85%"></div>
+<div align="center"><img src="screenshots/02-load-balancer.png" alt="StackPilot-ALB load balancer" width="85%"></div>
 
 #### Step 3: Let AWS manage the servers (Auto Scaling group)
 
@@ -276,13 +276,13 @@ When it is **Active**, copy its **DNS name**. That is your website's address.
 
 When it shows **At desired capacity** and **2/2 Healthy**, it works. If a server fails its health check, the group removes it and starts a fresh one automatically.
 
-<div align="center"><img src="docs/images/03-auto-scaling-group.png" alt="StackPilot-ASG with 2 healthy servers" width="85%"></div>
+<div align="center"><img src="screenshots/03-auto-scaling-group.png" alt="StackPilot-ASG with 2 healthy servers" width="85%"></div>
 
 <br>
 
 The two servers it created, one in each zone:
 
-<div align="center"><img src="docs/images/04-asg-instances.png" alt="Two servers launched by the Auto Scaling group" width="85%"></div>
+<div align="center"><img src="screenshots/04-asg-instances.png" alt="Two servers launched by the Auto Scaling group" width="85%"></div>
 
 > ⚠️ **Good to know:** if every server runs its **own** MySQL container, each server keeps its own separate bookings. For real use, move the database to one shared place, such as **Amazon RDS**.
 
@@ -294,7 +294,7 @@ The two servers it created, one in each zone:
 
 A build server named **Project** runs Jenkins and Docker.
 
-<div align="center"><img src="docs/images/05-build-server.png" alt="Build server running" width="85%"></div>
+<div align="center"><img src="screenshots/05-build-server.png" alt="Build server running" width="85%"></div>
 
 <br>
 
@@ -310,13 +310,13 @@ sudo systemctl restart jenkins
 sudo -u jenkins docker ps      # should print a table with no "permission denied"
 ```
 
-<div align="center"><img src="docs/images/06-terminal-docker-fix.png" alt="Fixing the Docker permission error" width="85%"></div>
+<div align="center"><img src="screenshots/06-terminal-docker-fix.png" alt="Fixing the Docker permission error" width="85%"></div>
 
 #### Step 5: Set up Jenkins
 
 Install Jenkins: <https://www.jenkins.io/doc/book/installing/linux/>, then open `http://<build-server-ip>:8080`. Port **8080** is Jenkins' front door.
 
-<div align="center"><img src="docs/images/07-jenkins-dashboard.png" alt="Jenkins dashboard with a green job" width="85%"></div>
+<div align="center"><img src="screenshots/07-jenkins-dashboard.png" alt="Jenkins dashboard with a green job" width="85%"></div>
 
 #### Step 6: Put the code on GitHub
 
@@ -336,7 +336,7 @@ On GitHub: repo → **Settings → Webhooks → Add webhook**
 
 A green tick with *Last delivery was successful* means the doorbell works.
 
-<div align="center"><img src="docs/images/09-github-webhook.png" alt="GitHub webhook with successful delivery" width="85%"></div>
+<div align="center"><img src="screenshots/09-github-webhook.png" alt="GitHub webhook with successful delivery" width="85%"></div>
 
 #### Step 8: Create and run the Jenkins pipeline
 
@@ -354,8 +354,8 @@ In Jenkins create a **Pipeline** job and set:
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/images/10-pipeline-from-scm.png" alt="Pipeline from SCM settings"><br><b>Pipeline settings</b></td>
-<td align="center" width="50%"><img src="docs/images/11-jenkins-trigger.png" alt="Jenkins trigger"><br><b>Trigger ticked ✅</b></td>
+<td align="center" width="50%"><img src="screenshots/10-pipeline-from-scm.png" alt="Pipeline from SCM settings"><br><b>Pipeline settings</b></td>
+<td align="center" width="50%"><img src="screenshots/11-jenkins-trigger.png" alt="Jenkins trigger"><br><b>Trigger ticked ✅</b></td>
 </tr>
 </table>
 
@@ -369,7 +369,7 @@ git push
 
 Jenkins starts a build by itself. It follows the checklist in the `Jenkinsfile`:
 
-<div align="center"><img src="docs/images/12-pipeline-stages.png" alt="Jenkins pipeline stages all green" width="85%"></div>
+<div align="center"><img src="screenshots/12-pipeline-stages.png" alt="Jenkins pipeline stages all green" width="85%"></div>
 
 <br>
 
@@ -416,7 +416,7 @@ SHOW TABLES;                 -- bookings, treks
 SELECT * FROM bookings;      -- your test booking appears here
 ```
 
-<div align="center"><img src="docs/images/17-database-record.png" alt="Booking saved in MySQL" width="85%"></div>
+<div align="center"><img src="screenshots/17-database-record.png" alt="Booking saved in MySQL" width="85%"></div>
 
 ---
 
@@ -429,7 +429,7 @@ Deploying is not the end of the job: someone has to know the server stays health
 - **node-exporter** (port `9100`): measures the server and publishes the numbers
 - **Grafana** (port `3000`): turns the numbers into an easy dashboard at `http://<build-server-ip>:3000`
 
-<div align="center"><img src="docs/images/18-grafana-dashboard.png" alt="Grafana EC2 Server Monitoring dashboard" width="85%"></div>
+<div align="center"><img src="screenshots/18-grafana-dashboard.png" alt="Grafana EC2 Server Monitoring dashboard" width="85%"></div>
 
 ---
 
