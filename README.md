@@ -31,7 +31,7 @@
 
 ---
 
-## 🧒 What Is This? (No Tech Knowledge Needed)
+## 🧒 What Is This? 
 
 Imagine a restaurant. Two things can go wrong:
 
